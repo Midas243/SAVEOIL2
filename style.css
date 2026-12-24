@@ -1,0 +1,67 @@
+/* Save Oil — styles personnalisés */
+
+:root {
+    color-scheme: light;
+    --brand-text: #20242a;
+    --brand-glow: rgba(88, 119, 28, 0.14);
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-soft: rgba(247, 249, 242, 0.88);
+    --border: rgba(148, 163, 184, 0.35);
+    --shadow: 0 12px 35px rgba(15, 23, 42, 0.10);
+}
+
+:root.dark {
+    color-scheme: dark;
+    --brand-text: #ffffff;
+    --brand-glow: rgba(181, 212, 102, 0.18);
+    --surface: rgba(15, 23, 42, 0.92);
+    --surface-soft: rgba(30, 41, 59, 0.88);
+    --border: rgba(148, 163, 184, 0.22);
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+
+body {
+    background-image: url('background.jpeg');
+    background-size: cover;
+    background-repeat: repeat;
+    background-attachment: fixed;
+}
+
+.brand-logo {
+    width: clamp(8.5rem, 18vw, 12rem);
+    height: 52px;
+    max-height: 52px;
+    flex: 0 0 auto;
+    color: var(--brand-text);
+    filter: drop-shadow(0 5px 14px var(--brand-glow));
+    transition: transform 300ms ease, filter 300ms ease, color 300ms ease;
+}
+
+.brand-logo svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.brand-logo:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: drop-shadow(0 8px 18px var(--brand-glow));
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background: #58771c;
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

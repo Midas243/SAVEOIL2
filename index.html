@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Save Oil - Savons Artisanaux Écoresponsables</title>
     
-    <!-- Tailwind CSS CDN -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts -->
@@ -14,55 +14,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
     
     <!-- Custom Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        olive: {
-                            50: '#f7f9f2',
-                            100: '#ebf1e1',
-                            200: '#d7e3c5',
-                            500: '#6b8e23',
-                            600: '#58771c',
-                            700: '#435c15',
-                            800: '#2f420e',
-                            900: '#1f2c09',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Montserrat', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    },
-                },
-            },
-        };
-    </script>
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Open Graph -->
+    <meta name="description" content="Savons artisanaux écologiques fabriqués à partir d’huile recyclée. Découvrir Save Oil en République démocratique du Congo.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CD">
+    <meta property="og:title" content="Save Oil — Savons artisanaux écologiques">
+    <meta property="og:description" content="Des savons puissants contre les graisses, doux pour les mains et respectueux de l’environnement.">
+    <meta property="og:image" content="LOGO1.svg">
+    <meta property="og:image:alt" content="Logo Save Oil">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
-<body class="min-h-screen bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300 flex flex-col relative"
-      style="background-image: url('background.jpg'); background-size: cover; background-repeat: repeat; background-attachment: fixed;">
+<body class="min-h-screen bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300 flex flex-col relative">
 
     <!-- Superposition de masque pour garantir le contraste et la lisibilité du mode clair / sombre -->
     <div class="fixed inset-0 -z-10 bg-slate-100/80 dark:bg-slate-950/90 backdrop-blur-[1px] transition-colors duration-300 pointer-events-none"></div>
 
-    <!-- HEADER -->
+   
     <header class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
-            <!-- LOGO (Haut à gauche en mobile & desktop) -->
-            <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <img src="logo-removebg-preview.png" 
-                     alt="Save Oil" 
-                     class="h-20 w-auto max-h-24 sm:h-20 md:h-24 object-contain transition-transform duration-300 group-hover:scale-105"
-                     onerror="this.onerror=null; this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
-                
-                <!-- Fallback visuel si l'image locale est absente -->
-                <div class="hidden flex items-center gap-2">
-                    <span class="w-12 h-12 rounded-full bg-olive-600 flex items-center justify-center text-white font-serif font-bold text-xl shadow">S</span>
-                    <span class="font-serif font-bold text-xl text-slate-900 dark:text-white">Save <span class="text-olive-600 dark:text-olive-400">Oil</span></span>
-                </div>
+           
+            <!-- LOGO  -->
+            <a href="#" aria-label="Save Oil — Accueil" class="flex items-center group focus:outline-none">
+                <div id="brand-logo" class="brand-logo text-slate-900 dark:text-white" aria-label="Logo Save Oil"></div>
             </a>
 
             <!-- NAVIGATION DESKTOP -->
@@ -77,35 +60,27 @@
                     Contact
                 </a>
                 
-                <!-- BOUTON THÈME CLAIR / SOMBRE (Desktop) -->
+                <!-- BOUTON CHANGEMENT DE THÈME -->
                 <button id="theme-toggle-desktop" 
                         type="button" 
                         aria-label="Changer le thème"
                         class="p-2.5 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-olive-500 bg-white/50 dark:bg-slate-800/50">
-                    <!-- Icone Lune (Apparaît en mode Clair) -->
-                    <svg id="theme-toggle-dark-icon-desktop" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <!-- Icone Soleil (Apparaît en mode Sombre) -->
-                    <svg id="theme-toggle-light-icon-desktop" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
+                    <!-- Icône lune Lucide  -->
+                    <i id="theme-toggle-dark-icon-desktop" data-lucide="moon" class="w-5 h-5 hidden"></i>
+                    <!-- Icône soleil Lucide -->
+                    <i id="theme-toggle-light-icon-desktop" data-lucide="sun" class="w-5 h-5 hidden"></i>
                 </button>
             </nav>
 
             <!-- BOUTONS MOBILE (Thème + Menu Burger) -->
             <div class="flex items-center gap-2 md:hidden">
-                <!-- Bouton Thème Mobile -->
+                
                 <button id="theme-toggle-mobile" 
                         type="button" 
                         aria-label="Changer le thème"
                         class="p-2.5 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-800/50">
-                    <svg id="theme-toggle-dark-icon-mobile" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <svg id="theme-toggle-light-icon-mobile" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
+                    <i id="theme-toggle-dark-icon-mobile" data-lucide="moon" class="w-5 h-5 hidden"></i>
+                    <i id="theme-toggle-light-icon-mobile" data-lucide="sun" class="w-5 h-5 hidden"></i>
                 </button>
 
                 <!-- Bouton Menu Burger Mobile -->
@@ -115,12 +90,8 @@
                         aria-controls="mobile-menu"
                         aria-label="Menu principal"
                         class="p-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-800/50">
-                    <svg id="burger-icon" class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                    <svg id="close-icon" class="w-6 h-6 hidden transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
+                    <i id="burger-icon" data-lucide="menu" class="w-6 h-6 transition-transform duration-300"></i>
+                    <i id="close-icon" data-lucide="x" class="w-6 h-6 hidden transition-transform duration-300"></i>
                 </button>
             </div>
         </div>
@@ -202,7 +173,7 @@
                             <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 flex-grow">Ultra-dégraissant pour la vaisselle et le nettoyage écologique de votre maison.<br>N.B: Ne pas se laver avec ce savon</p>
                             <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
                                 <span class="font-bold text-slate-900 dark:text-white">700CDF/la brique</span>
-                                <a href="https://wa.me/qr/6HQ7QLIOOBVCK1?s=r" class="text-xs font-bold text-olive-600 dark:text-olive-400 uppercase tracking-wider hover:underline">Commander →</a>
+                                <a href="#" data-whatsapp-link data-whatsapp-message="Bonjour Save Oil, je souhaite commander le savon naturel." class="text-xs font-bold text-olive-600 dark:text-olive-400 uppercase tracking-wider hover:underline">Commander →</a>
                             </div>
                         </div>
                     </div>
@@ -218,7 +189,7 @@
                             <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 flex-grow">Plongez dans une expérience de propreté unique avec notre savon au curcuma. Reconnu pour ses vertus dégraissantes et antibactériennes, il aide à éliminer efficacement les impuretés, les graisses et les résidus tenaces, tout en laissant les surfaces éclatantes et saines. </p>
                             <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
                                 <span class="font-bold text-slate-900 dark:text-white">700CDF/la brique</span>
-                                <a href="https://wa.me/qr/6HQ7QLIOOBVCK1?s=r" class="text-xs font-bold text-olive-600 dark:text-olive-400 uppercase tracking-wider hover:underline">Commander →</a>
+                                <a href="#" data-whatsapp-link data-whatsapp-message="Bonjour Save Oil, je souhaite commander le savon au curcuma." class="text-xs font-bold text-olive-600 dark:text-olive-400 uppercase tracking-wider hover:underline">Commander →</a>
                             </div>
                         </div>
                     </div>
@@ -234,7 +205,7 @@
                             <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 flex-grow">Un savon artisanal pensé pour l’entretien quotidien : le clou de girofle assainit et désinfecte, tandis que les feuilles d’hauriet apportent une action purifiante et dégraissante. Idéal pour la vaisselle, les surfaces et les mains après le ménage.</p>
                             <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
                                 <span class="font-bold text-slate-900 dark:text-white">700CDF/la brique</span>
-                                <a href="https://wa.me/qr/6HQ7QLIOOBVCK1?s=r" class="text-xs font-bold text-olive-600 dark:text-olive-400 uppercase tracking-wider hover:underline">Commander →</a>
+                                <a href="#" data-whatsapp-link data-whatsapp-message="Bonjour Save Oil, je souhaite commander le savon clou de girofle et feuille de l'hauriet." class="text-xs font-bold text-olive-600 dark:text-olive-400 uppercase tracking-wider hover:underline">Commander →</a>
                             </div>
                         </div>
                     </div>
@@ -249,19 +220,19 @@
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
                 <div class="p-6 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-sm">
-                    <div class="w-10 h-10 rounded-full bg-olive-100 dark:bg-olive-900/50 flex items-center justify-center text-olive-600 dark:text-olive-400 mb-4 font-bold text-lg">🌱</div>
+                    <div class="w-10 h-10 rounded-full bg-olive-100 dark:bg-olive-900/50 flex items-center justify-center text-olive-600 dark:text-olive-400 mb-4"><i class="fa-solid fa-leaf"></i></div>
                     <h3 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">Économie Circulaire</h3>
                     <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Nous collectons les ressources utilisées pour leur offrir une deuxième vie zéro déchet.</p>
                 </div>
 
                 <div class="p-6 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-sm">
-                    <div class="w-10 h-10 rounded-full bg-olive-100 dark:bg-olive-900/50 flex items-center justify-center text-olive-600 dark:text-olive-400 mb-4 font-bold text-lg">🧼</div>
+                    <div class="w-10 h-10 rounded-full bg-olive-100 dark:bg-olive-900/50 flex items-center justify-center text-olive-600 dark:text-olive-400 mb-4"><i class="fa-solid fa-sink"></i></div>
                     <h3 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">Ultra-dégraissant</h3>
                     <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"> Ultra-dégraissant pour la vaisselle et le nettoyage écologique de votre maison.</p>
                 </div>
 
                 <div class="p-6 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-sm">
-                    <div class="w-10 h-10 rounded-full bg-olive-100 dark:bg-olive-900/50 flex items-center justify-center text-olive-600 dark:text-olive-400 mb-4 font-bold text-lg">♻️</div>
+                    <div class="w-10 h-10 rounded-full bg-olive-100 dark:bg-olive-900/50 flex items-center justify-center text-olive-600 dark:text-olive-400 mb-4"><i class="fa-solid fa-recycle"></i></div>
                     <h3 class="font-bold text-slate-900 dark:text-white mb-2 text-sm">Zéro Déchet Plastique</h3>
                     <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Emballages minimalistes, recyclables et biodégradables pour réduire au maximum l'impact environnemental.</p>
                 </div>
@@ -282,48 +253,21 @@
 
                 <div class="flex items-center gap-3">
 
-                    <!-- Téléphone -->
+                    
 
-                    <a href="tel:+243841002020" aria-label="Téléphone" class="transition hover:opacity-60">
-
-                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-
-                            <circle cx="12" cy="12" r="10"/>
-
-                            <path d="M8.5 7.5c-.6.6-1 1.4-.8 2.3.5 2.4 2.5 4.9 5 6.2.9.5 1.8.3 2.4-.3l.6-.6c.3-.3.3-.8 0-1.1l-1.3-1.1c-.3-.3-.8-.2-1.1.1l-.3.3c-1-.5-2-1.5-2.5-2.5l.3-.3c.3-.3.4-.8.1-1.1L9.6 7.5c-.3-.3-.8-.3-1.1 0z"/>
-
-                        </svg>
-
+                    <a href="tel:+243841002020" aria-label="Téléphone" class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center transition hover:-translate-y-1 hover:text-olive-600 dark:hover:text-olive-400">
+                        <i class="fa-solid fa-phone text-lg"></i>
                     </a>
 
-                    <!-- Instagram -->
+                    
 
-                    <a href="https://www.instagram.com/ms_dakari?stkn=YnI0YXZtbWc0NA==" aria-label="Instagram" class="transition hover:opacity-60">
-
-                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-
-                            <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
-
-                            <circle cx="12" cy="12" r="4.2"/>
-
-                            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
-
-                        </svg>
-
+                    <a href="https://www.instagram.com/ms_dakari?stkn=YnI0YXZtbWc0NA==" aria-label="Instagram" class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center transition hover:-translate-y-1 hover:text-olive-600 dark:hover:text-olive-400">
+                        <i class="fa-brands fa-instagram text-xl"></i>
                     </a>
 
-                    <!-- WhatsApp -->
-
-                    <a href="https://wa.me/qr/6HQ7QLIOOBVCK1?s=r" aria-label="WhatsApp" class="transition hover:opacity-60">
-
-                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-
-                            <path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6L3 21z"/>
-
-                            <path d="M9 8.5c-.4.5-.5 1.2-.2 2 .8 1.9 2.3 3.4 4.2 4.2.8.3 1.5.2 2-.2l.5-.5c.2-.2.2-.6 0-.8l-1.2-.9c-.2-.2-.6-.1-.8.1l-.3.3c-.8-.3-1.6-1.1-1.9-1.9l.3-.3c.2-.2.3-.6.1-.8L9.8 8.4c-.2-.2-.6-.2-.8.1z"/>
-
-                        </svg>
-
+                   
+                    <a href="#" data-whatsapp-link aria-label="WhatsApp" class="h-10 w-10 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center transition hover:-translate-y-1 hover:text-olive-600 dark:hover:text-olive-400">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
                     </a>
 
                 </div>
@@ -368,7 +312,7 @@
                 </a>
 
                 
-                <a href="https://wa.me/qr/6HQ7QLIOOBVCK1?s=r" aria-label="WhatsApp" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <a href="#" data-whatsapp-link aria-label="WhatsApp" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6L3 21z"/>
                         <path d="M9 8.5c-.4.5-.5 1.2-.2 2 .8 1.9 2.3 3.4 4.2 4.2.8.3 1.5.2 2-.2l.5-.5c.2-.2.2-.6 0-.8l-1.2-.9c-.2-.2-.6-.1-.8.1l-.3.3c-.8-.3-1.6-1.1-1.9-1.9l.3-.3c.2-.2.3-.6.1-.8L9.8 8.4c-.2-.2-.6-.2-.8.1z"/>
@@ -379,93 +323,5 @@
     </footer>-->
     
 
-    <!-- JAVASCRIPT -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. GESTION DU THÈME CLAIR / SOMBRE
-            const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
-            const themeToggleMobile = document.getElementById('theme-toggle-mobile');
-            
-            const darkIconDesktop = document.getElementById('theme-toggle-dark-icon-desktop');
-            const lightIconDesktop = document.getElementById('theme-toggle-light-icon-desktop');
-            const darkIconMobile = document.getElementById('theme-toggle-dark-icon-mobile');
-            const lightIconMobile = document.getElementById('theme-toggle-light-icon-mobile');
-
-            function updateThemeIcons(isDark) {
-                if (isDark) {
-                    darkIconDesktop?.classList.add('hidden');
-                    lightIconDesktop?.classList.remove('hidden');
-                    darkIconMobile?.classList.add('hidden');
-                    lightIconMobile?.classList.remove('hidden');
-                } else {
-                    darkIconDesktop?.classList.remove('hidden');
-                    lightIconDesktop?.classList.add('hidden');
-                    darkIconMobile?.classList.remove('hidden');
-                    lightIconMobile?.classList.add('hidden');
-                }
-            }
-
-            function applySavedTheme() {
-                const storedTheme = localStorage.getItem('color-theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-                if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-                    document.documentElement.classList.add('dark');
-                    updateThemeIcons(true);
-                } else {
-                    document.documentElement.classList.remove('dark');
-                    updateThemeIcons(false);
-                }
-            }
-
-            function toggleTheme() {
-                const isDark = document.documentElement.classList.toggle('dark');
-                localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
-                updateThemeIcons(isDark);
-            }
-
-            applySavedTheme();
-
-            themeToggleDesktop?.addEventListener('click', toggleTheme);
-            themeToggleMobile?.addEventListener('click', toggleTheme);
-
-            // 2. GESTION DU MENU BURGER MOBILE
-            const burgerBtn = document.getElementById('burger-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const burgerIcon = document.getElementById('burger-icon');
-            const closeIcon = document.getElementById('close-icon');
-            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-            function toggleMobileMenu() {
-                const isExpanded = burgerBtn.getAttribute('aria-expanded') === 'true';
-                burgerBtn.setAttribute('aria-expanded', (!isExpanded).toString());
-                
-                mobileMenu.classList.toggle('hidden');
-                burgerIcon.classList.toggle('hidden');
-                closeIcon.classList.toggle('hidden');
-            }
-
-            function closeMobileMenu() {
-                burgerBtn.setAttribute('aria-expanded', 'false');
-                mobileMenu.classList.add('hidden');
-                burgerIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-            }
-
-            burgerBtn?.addEventListener('click', toggleMobileMenu);
-
-            // Fermer le menu lors du clic sur un lien
-            mobileNavLinks.forEach(link => {
-                link.addEventListener('click', closeMobileMenu);
-            });
-
-            // Fermer si ré-agrandissement de l'écran
-            window.addEventListener('resize', () => {
-                if (window.innerWidth >= 768) {
-                    closeMobileMenu();
-                }
-            });
-        });
-    </script>
 </body>
 </html>
